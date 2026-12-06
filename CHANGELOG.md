@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.0
+
+- New `AssetTile`: a generated image in a box of its true width:height in every state, a skeleton while generating (Download disabled), an error slot, Download / Replace actions and a header slot; `AssetTileStatus` and the pure `resolveAssetTileView`. Labels are props, colours from the theme. Showcase story `src/showcase/AssetTile.showcase.tsx`.
+
 ## 0.18.4
 
 - Review fixes for 0.18.3: the compact `FileDropArea` Choose button reads the full prompt and hint to screen readers (`accessibilityLabel` is the choose label, prompt and hint; `accessibilityHint` stays the choose hint), so a hint ellipsized at two lines stays reachable (TEXT-FIT-1). CHANGELOG.md is CRLF again.

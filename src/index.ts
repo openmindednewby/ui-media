@@ -47,3 +47,9 @@ export { useFileDrop } from './FileDropArea/useFileDrop';
 export { canReadClipboardFiles } from './FileDropArea/canReadClipboardFiles';
 export type { ClipboardEnv } from './FileDropArea/canReadClipboardFiles';
 export { useCanPasteFiles } from './FileDropArea/useCanPasteFiles';
+
+export { AssetTile } from './AssetTile/AssetTile';
+export type { AssetTileProps, AssetTileLabels } from './AssetTile/AssetTile';
+export { AssetTileStatus } from './AssetTile/AssetTileStatus';
+export { resolveAssetTileView } from './AssetTile/resolveAssetTileView';
+export type { AssetTileView } from './AssetTile/resolveAssetTileView';
