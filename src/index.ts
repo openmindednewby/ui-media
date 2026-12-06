@@ -53,3 +53,9 @@ export type { AssetTileProps, AssetTileLabels } from './AssetTile/AssetTile';
 export { AssetTileStatus } from './AssetTile/AssetTileStatus';
 export { resolveAssetTileView } from './AssetTile/resolveAssetTileView';
 export type { AssetTileView } from './AssetTile/resolveAssetTileView';
+
+export { PostFrame } from './PostFrame/PostFrame';
+export type { PostFrameProps, PostFrameLabels } from './PostFrame/PostFrame';
+export { PostFrameLayout } from './PostFrame/PostFrameLayout';
+export { resolvePostFrameView } from './PostFrame/resolvePostFrameView';
+export type { PostFrameView } from './PostFrame/resolvePostFrameView';
