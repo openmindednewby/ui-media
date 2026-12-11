@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.22.0
+
+- `FileDropArea` keeps one hidden `input[type=file]` mounted in its root on web (testID `${testID}-file`, same `accept`, single file); a file set on it goes through the same accept/reject path as drop, paste and Choose, so tours and tests can set a file. Native renders nothing; no visual change.
+
 ## 0.19.0
 
 - New `AssetTile`: a generated image in a box of its true width:height in every state, a skeleton while generating (Download disabled), an error slot, Download / Replace actions and a header slot; `AssetTileStatus` and the pure `resolveAssetTileView`. Labels are props, colours from the theme. Showcase story `src/showcase/AssetTile.showcase.tsx`.

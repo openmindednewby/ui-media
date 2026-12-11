@@ -9,6 +9,7 @@ import { DropZone } from './DropZone';
 import { isAcceptedFile } from './fileAccept';
 import { FileDropLayout } from './FileDropLayout';
 import { FilePreview } from './FilePreview';
+import { HiddenFileInput } from './HiddenFileInput';
 import { readClipboardFile } from './readClipboardFile';
 import { readClipboardText } from './readClipboardText';
 import type { FileDropLabels } from './types';
@@ -99,6 +100,7 @@ export const FileDropArea = ({ labels, accept, file, onFile, onReject, onRemove,
       ) : (
         <FilePreview file={file} labels={labels} testID={`${testID}-preview`} onRemove={onRemove} />
       )}
+      <HiddenFileInput accept={accept} testID={`${testID}-file`} onFile={offer} />
     </View>
   );
 };
