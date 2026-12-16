@@ -5,6 +5,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Button } from '@dloizides/ui-buttons';
 import { useUi } from '@dloizides/ui-feedback';
 
+import { dropZoneFrame } from './dropZoneFrame';
 import type { FileDropLabels } from './types';
 
 const PAD = 20;
@@ -38,12 +39,7 @@ export const DropZone = ({ labels, dragging, onChoose, onPaste, testID }: DropZo
 
   return (
     <View
-      style={[
-        styles.zone,
-        dragging
-          ? { borderColor: accent, borderStyle: 'solid', backgroundColor: colors.surface }
-          : { borderColor: colors.border, borderStyle: 'dashed', backgroundColor: colors.background },
-      ]}
+      style={[styles.zone, dropZoneFrame(theme, dragging)]}
       testID={testID}
     >
       <Text style={[styles.prompt, { color: dragging ? accent : colors.text }]} testID={`${testID}-prompt`}>

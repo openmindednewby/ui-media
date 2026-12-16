@@ -6,6 +6,7 @@ import { Button } from '@dloizides/ui-buttons';
 import { useUi } from '@dloizides/ui-feedback';
 
 import type { DropZoneProps } from './DropZone';
+import { dropZoneFrame } from './dropZoneFrame';
 import { UploadGlyph } from './UploadGlyph';
 
 const STRIP_HEIGHT = 56;
@@ -41,12 +42,7 @@ export const CompactDropZone = ({ labels, dragging, onChoose, onPaste, testID }:
 
   return (
     <View
-      style={[
-        styles.strip,
-        dragging
-          ? { borderColor: accent, borderStyle: 'solid', backgroundColor: colors.surface }
-          : { borderColor: colors.border, borderStyle: 'dashed', backgroundColor: colors.background },
-      ]}
+      style={[styles.strip, dropZoneFrame(theme, dragging)]}
       testID={testID}
     >
       <Pressable accessibilityHint={labels.chooseHint} accessibilityLabel={[labels.choose, prompt, labels.hint].join(LABEL_JOIN)} accessibilityRole="button" style={styles.choose} testID={`${testID}-choose`} onPress={onChoose}>

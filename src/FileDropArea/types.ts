@@ -11,3 +11,8 @@ export interface FileDropLabels {
   removeHint: string;
   preview: string;
 }
+
+/** Text of the drop area that takes several files; `busy` is shown and read out while the caller works. */
+export interface MultiFileDropLabels extends Omit<FileDropLabels, 'remove' | 'removeHint' | 'preview'> {
+  busy: string;
+}

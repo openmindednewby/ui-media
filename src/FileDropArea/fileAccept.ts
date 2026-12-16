@@ -21,6 +21,25 @@ export function isAcceptedFile(file: FileLike, accept: readonly string[]): boole
   return accept.some((entry) => matchesEntry(file, entry));
 }
 
+/** The files an accept check lets through and the ones it refuses, each in their original order. */
+export interface SplitFiles {
+  accepted: File[];
+  refused: File[];
+}
+
+/** Splits files by `isAcceptedFile`. */
+export function splitByAccept(files: readonly File[], accept: readonly string[]): SplitFiles {
+  return {
+    accepted: files.filter((file) => isAcceptedFile(file, accept)),
+    refused: files.filter((file) => !isAcceptedFile(file, accept)),
+  };
+}
+
+/** Every file of a file list, in order; empty when there is none. */
+export function allFiles(files: ArrayLike<File> | null | undefined): File[] {
+  return files === null || files === undefined ? [] : Array.from(files);
+}
+
 /** The first file of a file list, or null when there is none. */
 export function firstFile(files: ArrayLike<File> | null | undefined): File | null {
   if (files === null || files === undefined || files.length === 0) return null;
