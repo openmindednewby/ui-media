@@ -3,24 +3,25 @@ import type { ChangeEvent } from 'react';
 
 import { Platform } from 'react-native';
 
-import { firstFile } from './fileAccept';
+import { allFiles } from './fileAccept';
 
 export interface HiddenFileInputProps {
   accept: readonly string[];
-  onFile: (file: File) => void;
+  multiple?: boolean;
+  onFiles: (files: File[]) => void;
   testID: string;
 }
 
-/** Web: an always-mounted hidden single-file input, so tours and tests can set a file; native renders nothing. */
-export const HiddenFileInput = ({ accept, onFile, testID }: HiddenFileInputProps): React.ReactElement | null => {
+/** Web: an always-mounted hidden file input, for one file or with `multiple` for several, so tours and tests can set a file; native renders nothing. */
+export const HiddenFileInput = ({ accept, multiple = false, onFiles, testID }: HiddenFileInputProps): React.ReactElement | null => {
   if (Platform.OS !== 'web') return null;
 
   const change = (event: ChangeEvent<HTMLInputElement>): void => {
     const input = event.currentTarget;
-    const file = firstFile(input.files);
+    const files = allFiles(input.files);
     input.value = '';
-    if (file !== null) onFile(file);
+    if (files.length > 0) onFiles(files);
   };
 
-  return <input hidden accept={accept.join(',')} aria-hidden data-testid={testID} tabIndex={-1} type="file" onChange={change} />;
+  return <input hidden accept={accept.join(',')} aria-hidden data-testid={testID} multiple={multiple} tabIndex={-1} type="file" onChange={change} />;
 };

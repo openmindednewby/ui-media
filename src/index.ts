@@ -33,7 +33,8 @@ export type {
 
 export { FileDropArea } from './FileDropArea/FileDropArea';
 export type { FileDropAreaProps } from './FileDropArea/FileDropArea';
-export type { FileDropLabels } from './FileDropArea/types';
+export type { MultiFileDropAreaProps } from './FileDropArea/MultiFileDropArea';
+export type { FileDropLabels, MultiFileDropLabels } from './FileDropArea/types';
 export { FileDropLayout } from './FileDropArea/FileDropLayout';
 export { FilePreview } from './FileDropArea/FilePreview';
 export type { FilePreviewProps } from './FileDropArea/FilePreview';

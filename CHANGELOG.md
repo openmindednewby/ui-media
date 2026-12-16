@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- INV-YEARPACK-1 "Year pack with receipt inbox": `FileDropArea` takes an opt-in `multiple`. Every dropped, pasted or chosen file reaches `onFiles(files)` in order, in one call; files outside `accept` then reach `onReject(files)`. `busy` takes nothing, puts Choose in its loading state, turns Paste off and shows `labels.busy` in a live region. Choose is a labelled button beside Paste in both layouts. New types `MultiFileDropAreaProps`, `MultiFileDropLabels`. Without `multiple` nothing changes: one file, same markup. Story `src/showcase/MultiFileDropArea.showcase.tsx`.
+
 ## 0.22.0
 
 - `FileDropArea` keeps one hidden `input[type=file]` mounted in its root on web (testID `${testID}-file`, same `accept`, single file); a file set on it goes through the same accept/reject path as drop, paste and Choose, so tours and tests can set a file. Native renders nothing; no visual change.
