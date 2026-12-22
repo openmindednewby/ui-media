@@ -1,6 +1,9 @@
 import React from 'react';
 
-import { StyleSheet, View } from 'react-native';
+import { Animated, StyleSheet, View } from 'react-native';
+
+import { useGlyphLift } from './useGlyphLift';
+import { useReducedMotion } from './useReducedMotion';
 
 const BOX = 24;
 const STROKE = 2;
@@ -24,15 +27,21 @@ const styles = StyleSheet.create({
 export interface UploadGlyphProps {
   color: string;
   testID: string;
+  lifted?: boolean;
 }
 
-/** A 24 px upload mark (arrow up out of a tray) drawn with views, hidden from screen readers. */
-export const UploadGlyph = ({ color, testID }: UploadGlyphProps): React.ReactElement => (
-  <View accessibilityElementsHidden aria-hidden importantForAccessibility="no-hide-descendants" style={styles.box} testID={testID}>
-    <View style={[styles.tray, { borderColor: color }]} />
-    <View style={[styles.shaft, { backgroundColor: color }]} />
-    <View style={[styles.head, { borderColor: color }]} />
-  </View>
-);
+/** A 24 px upload mark (arrow up out of a tray) drawn with views, hidden from screen readers; `lifted` bobs it up unless reduced motion is asked for. */
+export const UploadGlyph = ({ color, testID, lifted = false }: UploadGlyphProps): React.ReactElement => {
+  const reduced = useReducedMotion();
+  const offset = useGlyphLift(lifted, reduced);
+
+  return (
+    <Animated.View accessibilityElementsHidden aria-hidden importantForAccessibility="no-hide-descendants" style={[styles.box, { transform: [{ translateY: offset }] }]} testID={testID}>
+      <View style={[styles.tray, { borderColor: color }]} />
+      <View style={[styles.shaft, { backgroundColor: color }]} />
+      <View style={[styles.head, { borderColor: color }]} />
+    </Animated.View>
+  );
+};
 
 export default UploadGlyph;

@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { CompactDropZone } from './CompactDropZone';
 import { DropError } from './DropError';
 import { DropZone } from './DropZone';
+import { FieldDropZone } from './FieldDropZone';
 import { isAcceptedFile } from './fileAccept';
 import { FileDropLayout } from './FileDropLayout';
 import { FilePreview } from './FilePreview';
@@ -20,6 +21,7 @@ import { useFocusChoose } from './useFocusChoose';
 import { pickWebFile } from '../pickWebFile/pickWebFile';
 
 const GAP = 12;
+const ZONES = { [FileDropLayout.Full]: DropZone, [FileDropLayout.Compact]: CompactDropZone, [FileDropLayout.Field]: FieldDropZone };
 
 const styles = StyleSheet.create({ root: { gap: GAP, width: '100%' } });
 
@@ -38,10 +40,10 @@ export interface FileDropAreaProps {
   testID: string;
 }
 
-/** Takes one file by drop, paste (Ctrl+V or the Paste button) or pick; previews it; rejects files outside `accept`; pasted text goes to `onPasteText`. `autoFocusChoose` focuses Choose on mount (web); `layout` Compact is one ~56 px strip. */
+/** Takes one file by drop, paste (Ctrl+V or the Paste button) or pick; previews it; rejects files outside `accept`; pasted text goes to `onPasteText`. `autoFocusChoose` focuses Choose on mount (web); `layout` Compact is one ~56 px strip, Field a form-field-sized target. */
 const SingleFileDropArea = ({ labels, accept, file, onFile, onReject, onRemove, onPasteEmpty, onPasteText, error, autoFocusChoose = false, layout = FileDropLayout.Full, testID }: FileDropAreaProps): React.ReactElement => {
   const host = useRef<View>(null);
-  const Zone = layout === FileDropLayout.Compact ? CompactDropZone : DropZone;
+  const Zone = ZONES[layout];
 
   const offer = useCallback((next: File): void => {
     if (isAcceptedFile(next, accept)) onFile(next);
